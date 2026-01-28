@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>FOODY | Master Your Kitchen</title>
+</head>
+<body>
+
+<nav class="navbar bg-white py-3 shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-2" href="/" style="color:#fc8019;">FOODY 🍳</a>
+        <div class="d-flex align-items-center">
+            <span class="text-muted me-3">Your Kitchen Partner</span>
+        </div>
+    </div>
+</nav>
+
+<div class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-2 fw-bold text-white">FOODY</h1>
+        <p class="fs-4 text-white-50">Smart Cooking. Zero Waste. Delicious Results.</p>
+        
+        <form action="/search" method="POST" class="row justify-content-center mt-4">
+            <div class="col-md-6">
+                <div class="input-group input-group-lg shadow-lg" style="border-radius: 50px; overflow: hidden;">
+                    <input type="text" name="ingredients" class="form-control border-0 px-4" placeholder="Enter ingredients you have (e.g. rice, egg)...">
+                    <button class="btn btn-warning px-5 fw-bold" style="background:#fc8019; color:white;">SEARCH</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row text-center">
+        <div class="col-12 mb-4">
+            <h2 class="fw-bold">Why Cook with <span style="color:#fc8019;">FOODY</span>?</h2>
+            <p class="text-muted">Turning your leftover ingredients into chef-style meals.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-light rounded-4 h-100">
+                <h5 class="fw-bold">🚫 Stop Food Waste</h5>
+                <p class="small text-muted">Don't throw away that single onion or egg. Search for recipes based on what you already have in your fridge!</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-light rounded-4 h-100">
+                <h5 class="fw-bold">💰 Save Money</h5>
+                <p class="small text-muted">Stop ordering expensive takeout. Foody helps you cook restaurant-quality meals using ingredients you’ve already bought.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-light rounded-4 h-100">
+                <h5 class="fw-bold">📹 Learn with Video</h5>
+                <p class="small text-muted">Every recipe comes with a step-by-step video guide and clear instructions so you never fail a dish.</p>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5">
+
+    <h4 class="fw-bold mb-4">Popular Categories</h4>
+    <div class="d-flex gap-3 overflow-auto pb-3" style="scrollbar-width: none;">
+        <a href="/category/Breakfast" class="btn btn-outline-dark rounded-pill px-4">🍳 Breakfast</a>
+        <a href="/category/Lunch" class="btn btn-outline-dark rounded-pill px-4">🍲 Lunch</a>
+        <a href="/category/Chinese" class="btn btn-outline-dark rounded-pill px-4">🍜 Chinese</a>
+        <a href="/category/Dessert" class="btn btn-outline-dark rounded-pill px-4">🍰 Dessert</a>
+    </div>
+
+    <h4 class="fw-bold mt-5 mb-4">Trending Recipes on FOODY</h4>
+    <div class="row">
+        {% for recipe in featured %}
+        <div class="col-md-3 col-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden food-card">
+                <img src="{{ recipe.image_url }}" class="card-img-top" style="height:180px; object-fit:cover;">
+                <div class="card-body">
+                    <h6 class="fw-bold mb-1">{{ recipe.name }}</h6>
+                    <small class="text-muted d-block mb-2">⏱ {{ recipe.time }} mins • {{ recipe.difficulty }}</small>
+                    <a href="/recipe/{{ recipe.id }}" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+        <h5 class="fw-bold">FOODY 🍳</h5>
+        <p class="small text-white-50">Helping you cook better, one ingredient at a time.</p>
+    </div>
+</footer>
+
+</body>
+</html>
